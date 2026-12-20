@@ -29,7 +29,7 @@
         "postinstall": "pnpm run cf-typegen && simple-git-hooks",
         "check": "pnpm run format && pnpm run lint && pnpm run test",
         "test": "node scripts/vitest.ts run",
-        "deploy": "pnpm run build && cf deploy",
+        "deploy": "pnpm run build && cf deploy --prebuilt",
         "inspect": "node scripts/inspect.ts",
         "e2e:inspector": "node scripts/e2e-inspector.ts"
     },
