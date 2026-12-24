@@ -7,7 +7,7 @@ Welcome to the MCP Server template! A starter for building [Model Context Protoc
 - [MCP SDK](https://github.com/modelcontextprotocol/typescript-sdk) for building MCP servers
 - [Hono](https://hono.dev/) web framework for HTTP transport
 - [Zod](https://zod.dev/) schema validation
-- Ready for Cloudflare Workers with Wrangler
+- Ready for Cloudflare Workers with the cf CLI
 - Vitest for testing
 
 ## MCP Capabilities

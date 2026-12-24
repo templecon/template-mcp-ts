@@ -39,7 +39,7 @@ jobs:
       - name: Verify generated Cloudflare types
         run: |
           pnpm run cf-typegen
-          git diff --exit-code -- worker-configuration.d.ts
+          git diff --exit-code -- .cloudflare/types
 
       - name: Run inspector E2E smoke test
         run: pnpm run e2e:inspector

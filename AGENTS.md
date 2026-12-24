@@ -24,7 +24,7 @@ This is an **MCP Server template** for building Model Context Protocol servers w
 ## Development Commands
 
 ```bash
-# Start development server (wrangler)
+# Start development server (Vite with the Cloudflare plugin)
 pnpm dev
 
 # Build for production (Cloudflare Workers)
@@ -54,8 +54,8 @@ This project uses pnpm.
 
 ## Cloudflare Workers
 
-This template uses `wrangler` for Cloudflare Workers development and deployment.
-Configuration is in `wrangler.jsonc`.
+This template uses the `cf` CLI and the Cloudflare Vite plugin for Workers development and deployment.
+Configuration is in `cloudflare.config.ts`. Binding and runtime types are generated into `.cloudflare/types`.
 
 ## Using This Template In A New Project
 
@@ -73,10 +73,10 @@ Run the project's format, lint, test, and build checks after the upgrade and res
     - Change `name` to the new package name.
     - Update `repository.url` if the project lives in a different repo.
     - Adjust `author` and any other publishing metadata if needed.
-- `wrangler.jsonc`
-    - Change the top-level `name`.
-    - Add an environment override with its own Worker `name` if the project needs separate deployment environments.
-    - Review `compatibility_date` if the template should target a different deploy date.
+- `cloudflare.config.ts`
+    - Change `worker.name`.
+    - Export a config function that sets the Worker `name` per mode if the project needs separate deployment environments.
+    - Review `worker.compatibilityDate` if the template should target a different deploy date.
 - `src/route.ts`
     - Replace the MCP server display name currently set to `Example MCP Server`.
     - Update any user-facing tool, prompt, or description text that still says `Example`.
