@@ -24,7 +24,7 @@ jobs:
       - name: Check formatting
         run: pnpm run format:check
 
-      - name: Run lint
+      - name: Run lint and type check
         run: pnpm run lint:check
 
       - name: Run tests
@@ -32,9 +32,6 @@ jobs:
 
       - name: Build
         run: pnpm build
-
-      - name: Type check
-        run: pnpm exec tsc -b --pretty false
 
       - name: Verify generated Cloudflare types
         run: |
